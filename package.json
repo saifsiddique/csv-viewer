@@ -1,0 +1,84 @@
+{
+  "name": "csv-viewer",
+  "displayName": "CSV ASCII Table Viewer",
+  "description": "View CSV/TSV files as read-only ASCII tables in the same tab without changing the file on disk.",
+  "version": "0.0.2",
+  "publisher": "csv-viewer",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "csvViewer.viewAsAsciiTable",
+        "title": "View as ASCII Table",
+        "category": "CSV Viewer",
+        "icon": "$(table)"
+      },
+      {
+        "command": "csvViewer.viewSource",
+        "title": "View Source",
+        "category": "CSV Viewer",
+        "icon": "$(file-code)"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "csvViewer.asciiTable",
+        "displayName": "ASCII Table",
+        "selector": [
+          {
+            "filenamePattern": "*.csv"
+          },
+          {
+            "filenamePattern": "*.tsv"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "csvViewer.viewAsAsciiTable",
+          "when": "(resourceExtname == .csv || resourceExtname == .tsv) && activeCustomEditorId != 'csvViewer.asciiTable'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "csvViewer.viewSource",
+          "when": "activeCustomEditorId == 'csvViewer.asciiTable'",
+          "group": "navigation@0"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "csvViewer.viewAsAsciiTable",
+          "when": "resourceExtname == .csv || resourceExtname == .tsv"
+        },
+        {
+          "command": "csvViewer.viewSource",
+          "when": "activeCustomEditorId == 'csvViewer.asciiTable'"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/parse.test.js out/format.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}
